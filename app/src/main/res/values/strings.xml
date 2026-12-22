@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Soham Launcher</string>
+    <string name="app_tagline">सोऽहम् — शांत, तेज़ और बेज़ेल-लेस</string>
+    <string name="developer_name">Prashant Latta (प्रशांत लट्टा)</string>
+    <string name="company_name">SAROTECH</string>
+    <string name="settings_title">Soham Settings</string>
+    <string name="wallpapers_title">Aesthetic Wallpapers</string>
+    <string name="widget_studio_title">Personal Widget Studio</string>
+    <string name="search_hint">Search apps, math, units…</string>
+    <string name="accessibility_service_label">Soham Gestures (Lock &amp; Shade)</string>
+    <string name="accessibility_service_desc">Enables double-tap screen lock and swipe-down notification shade in Soham Launcher without background tracking.</string>
+    <string name="notification_service_label">Soham Aura Pulse</string>
+</resources>

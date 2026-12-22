@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pure_black">#FF000000</color>
+    <color name="obsidian_surface">#FF0D0E11</color>
+    <color name="obsidian_card">#FF14161B</color>
+    <color name="obsidian_stroke">#26FFFFFF</color>
+    <color name="text_primary">#FFF5F6FA</color>
+    <color name="text_secondary">#FFA5AAB8</color>
+    <color name="text_muted">#FF6C7280</color>
+    <color name="aura_gold">#FFD9B67A</color>
+    <color name="aura_indigo">#FF8E9EFF</color>
+    <color name="aura_emerald">#FF69C9A5</color>
+    <color name="aura_silver">#FFD5DCE6</color>
+    <color name="danger_soft">#FFE06C75</color>
+</resources>
