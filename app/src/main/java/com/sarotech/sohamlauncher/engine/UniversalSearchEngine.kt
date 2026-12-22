@@ -166,69 +166,78 @@ object UniversalSearchEngine {
 
     private fun evaluateMath(expr: String): Double? {
         return try {
-            var pos = 0
-            fun peek(): Char? = if (pos < expr.length) expr[pos] else null
-
-            fun parseExpression(): Double {
-                var x = parseTerm()
-                while (true) {
-                    x = when (peek()) {
-                        '+' -> { pos++; x + parseTerm() }
-                        '-' -> { pos++; x - parseTerm() }
-                        else -> return x
-                    }
-                }
-            }
-
-            fun parseTerm(): Double {
-                var x = parsePower()
-                while (true) {
-                    x = when (peek()) {
-                        '*' -> { pos++; x * parsePower() }
-                        '/' -> {
-                            pos++
-                            val d = parsePower()
-                            if (d == 0.0) throw ArithmeticException("div0")
-                            x / d
-                        }
-                        else -> return x
-                    }
-                }
-            }
-
-            fun parsePower(): Double {
-                val base = parseFactor()
-                return if (peek() == '^') {
-                    pos++
-                    base.pow(parsePower())
-                } else base
-            }
-
-            fun parseFactor(): Double {
-                if (peek() == '+') { pos++; return parseFactor() }
-                if (peek() == '-') { pos++; return -parseFactor() }
-                var v: Double
-                if (peek() == '(') {
-                    pos++
-                    v = parseExpression()
-                    if (peek() == ')') pos++
-                } else {
-                    val start = pos
-                    while (peek()?.isDigit() == true || peek() == '.') pos++
-                    if (start == pos) throw IllegalArgumentException("bad token")
-                    v = expr.substring(start, pos).toDouble()
-                }
-                if (peek() == '%') {
-                    pos++
-                    v /= 100.0
-                }
-                return v
-            }
-
-            val result = parseExpression()
-            if (pos == expr.length && !result.isNaN() && !result.isInfinite()) result else null
+            MathParser(expr).parse()
         } catch (_: Throwable) {
             null
+        }
+    }
+
+    private class MathParser(private val expr: String) {
+        private var pos = 0
+
+        fun parse(): Double? {
+            val result = parseExpression()
+            return if (pos == expr.length && !result.isNaN() && !result.isInfinite()) result else null
+        }
+
+        private fun peek(): Char? = if (pos < expr.length) expr[pos] else null
+
+        private fun parseExpression(): Double {
+            var x = parseTerm()
+            while (true) {
+                x = when (peek()) {
+                    '+' -> { pos++; x + parseTerm() }
+                    '-' -> { pos++; x - parseTerm() }
+                    else -> return x
+                }
+            }
+        }
+
+        private fun parseTerm(): Double {
+            var x = parsePower()
+            while (true) {
+                x = when (peek()) {
+                    '*' -> { pos++; x * parsePower() }
+                    '/' -> {
+                        pos++
+                        val d = parsePower()
+                        if (d == 0.0) throw ArithmeticException("div0")
+                        x / d
+                    }
+                    else -> return x
+                }
+            }
+        }
+
+        private fun parsePower(): Double {
+            val base = parseFactor()
+            return if (peek() == '^') {
+                pos++
+                base.pow(parsePower())
+            } else {
+                base
+            }
+        }
+
+        private fun parseFactor(): Double {
+            if (peek() == '+') { pos++; return parseFactor() }
+            if (peek() == '-') { pos++; return -parseFactor() }
+            var v: Double
+            if (peek() == '(') {
+                pos++
+                v = parseExpression()
+                if (peek() == ')') pos++
+            } else {
+                val start = pos
+                while (peek()?.isDigit() == true || peek() == '.') pos++
+                if (start == pos) throw IllegalArgumentException("bad token")
+                v = expr.substring(start, pos).toDouble()
+            }
+            if (peek() == '%') {
+                pos++
+                v /= 100.0
+            }
+            return v
         }
     }
 
