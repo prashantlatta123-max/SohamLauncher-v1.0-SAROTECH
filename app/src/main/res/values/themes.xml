@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.SohamDialog" parent="ThemeOverlay.AppCompat.Dark.AlertDialog">
+    <style name="Theme.SohamDialog" parent="Theme.AppCompat.Dialog.Alert">
         <item name="colorAccent">@color/aura_gold</item>
         <item name="android:windowBackground">@drawable/bg_dialog_dark</item>
     </style>
